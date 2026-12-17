@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Konduri Sumiyonu — Retro 2D RPG Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body class="crt-off">
+  <div class="rpg-shell">
+    <!-- Top HUD -->
+    <header class="hud-bar">
+      <div class="hud-hero">
+        <div class="hero-avatar" id="heroAvatar" aria-hidden="true"></div>
+        <div class="hero-meta">
+          <div class="hero-name-row">
+            <span class="hero-name" id="hudHeroName">KONDURI SUMIYONU</span>
+            <span class="badge-rank" id="hudByteXl">byteXL #7 • 6440</span>
+          </div>
+          <div class="hero-sub" id="hudHeroTitle">ECE • AIoT • Embedded • Python Full-Stack</div>
+          <div class="xp-row">
+            <span class="xp-label">XP</span>
+            <div class="xp-track">
+              <div class="xp-fill" id="xpFill" style="width: 0%"></div>
+            </div>
+            <span class="xp-text" id="xpText">0 / 1650 (0/9)</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="hud-actions" aria-label="RPG Menu">
+        <button class="pixel-btn" id="btnMap" data-modal="map" title="Interactive World Map (M)">
+          <span class="key-hint">M</span> Map
+        </button>
+        <button class="pixel-btn" data-modal="inventory" title="Skills Inventory & byteXL Quiz (I)">
+          <span class="key-hint">I</span> Skills
+        </button>
+        <button class="pixel-btn" data-modal="quests" title="Experience & Education (Q)">
+          <span class="key-hint">Q</span> Quests
+        </button>
+        <button class="pixel-btn" data-modal="projects" title="Projects & Simulators (P)">
+          <span class="key-hint">P</span> Projects
+        </button>
+        <button class="pixel-btn" data-modal="trophies" title="Hall of Champions (T)">
+          <span class="key-hint">T</span> Trophies
+        </button>
+        <button class="pixel-btn accent" data-modal="contact" title="Send Quest / Contact (C)">
+          <span class="key-hint">C</span> Hire / Contact
+        </button>
+        <button class="pixel-btn" data-modal="resume" title="Quick Resume View (R)">
+          <span class="key-hint">R</span> Resume
+        </button>
+        <button class="pixel-btn icon-only" id="btnWelcome" title="Show Start Quest Guide">?</button>
+        <button class="pixel-btn icon-only" id="btnAudio" title="Toggle 8-bit Sound">SFX: ON</button>
+        <button class="pixel-btn icon-only" id="btnCrt" title="Toggle CRT Scanlines">CRT</button>
+      </nav>
+    </header>
+
+    <!-- Main Game Viewport -->
+    <main class="viewport-wrap">
+      <div class="canvas-frame">
+        <canvas id="gameCanvas" width="960" height="600"></canvas>
+
+        <!-- Floating Zone & Objective Banner -->
+        <div class="zone-banner" id="zoneBanner">
+          <span class="zone-dot"></span>
+          <span id="zoneBannerText">QIS Town Square</span>
+          <span class="objective-sep">•</span>
+          <span class="objective-hint" id="nextObjectiveHint">Next: Visit AgriNeX Tower (NW)</span>
+        </div>
+
+        <!-- Fast Travel / Legend Strip -->
+        <div class="fast-travel-bar" id="fastTravelBar">
+          <span class="ft-label">FAST TRAVEL:</span>
+          <button class="ft-chip" data-zone="town_square">Plaza</button>
+          <button class="ft-chip" data-zone="bytexl_statue">Quiz</button>
+          <button class="ft-chip" data-zone="agrinex_tower">AgriNeX</button>
+          <button class="ft-chip" data-zone="iot_lab">Air Lab</button>
+          <button class="ft-chip" data-zone="radar_station">Radar</button>
+          <button class="ft-chip" data-zone="freelance_cafe">Cafe</button>
+          <button class="ft-chip" data-zone="hall_of_champions">Trophies</button>
+          <button class="ft-chip" data-zone="pioneer_guild">Guild</button>
+          <button class="ft-chip" data-zone="courier_post">Contact</button>
+        </div>
+
+        <!-- Start Quest Welcome Card (Onboarding) -->
+        <section
+          class="welcome-overlay hidden"
+          id="welcomeOverlay"
+          aria-label="Welcome Guide"
+        >
+          <div class="welcome-card">
+            <div class="welcome-header">
+              <span class="welcome-badge">START QUEST</span>
+              <h1 class="welcome-title">WELCOME TO KONDURI SUMIYONU'S WORLD</h1>
+              <p class="welcome-sub">
+                ECE Undergrad (2028) • AIoT, Embedded Systems &amp; Python Full-Stack • Explore buildings, test live project simulators, and earn up to 1650 XP!
+              </p>
+            </div>
+
+            <div class="welcome-grid">
+              <div class="welcome-panel">
+                <div class="welcome-panel-title">4 WAYS TO EXPLORE</div>
+                <ul class="welcome-list">
+                  <li><span class="w-key">WASD / Arrows</span> Walk freely across QIS Campus</li>
+                  <li><span class="w-key">Click-to-Walk</span> Click any path, NPC, or building</li>
+                  <li><span class="w-key">Fast Travel</span> Jump using the top bar chips</li>
+                  <li><span class="w-key">Map [M]</span> Visual overview &amp; 1-click teleport</li>
+                </ul>
+              </div>
+
+              <div class="welcome-panel">
+                <div class="welcome-panel-title">LANDMARK &amp; MAP LEGEND</div>
+                <div class="legend-list">
+                  <div class="legend-item">
+                    <span class="legend-dot gold">!</span>
+                    <span>Undiscovered Landmark (+150 XP)</span>
+                  </div>
+                  <div class="legend-item">
+                    <span class="legend-dot cyan">★</span>
+                    <span>Discovered Zone</span>
+                  </div>
+                  <div class="legend-item">
+                    <span class="legend-dot green">[E]</span>
+                    <span>In Range — Inspect / Open Simulator</span>
+                  </div>
+                  <div class="legend-item">
+                    <span class="legend-dot purple">⚡</span>
+                    <span>byteXL Statue — Coding Quiz (+300 XP)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="welcome-actions">
+              <button class="pixel-btn accent" id="welcomeStartBtn">▶ Start Exploring</button>
+              <button class="pixel-btn gold-btn" id="welcomeResumeBtn">📜 Open Quick Resume</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Interactive RPG Dialogue Bar -->
+        <div class="dialogue-box hidden" id="dialogueBox">
+          <div class="dialogue-copy">
+            <div class="dialogue-speaker" id="dialogueSpeaker">NPC</div>
+            <div class="dialogue-text" id="dialogueText">Press E to inspect.</div>
+          </div>
+          <div class="dialogue-actions">
+            <button class="pixel-btn small accent" id="dialogueInspectBtn">Inspect Details [E]</button>
+            <button class="pixel-btn small" id="dialogueHintBtn">Quick Hint</button>
+            <button class="pixel-btn small cyan" id="dialogueMiniAppBtn">Open Mini-App</button>
+            <button class="pixel-btn small" id="dialogueCloseBtn">Close</button>
+          </div>
+        </div>
+
+        <!-- Touch / Mobile Controls -->
+        <div class="touch-controls" aria-label="Touch Controls">
+          <div class="dpad">
+            <button class="dpad-btn up" data-dir="up" aria-label="Move Up">▲</button>
+            <button class="dpad-btn left" data-dir="left" aria-label="Move Left">◀</button>
+            <button class="dpad-btn down" data-dir="down" aria-label="Move Down">▼</button>
+            <button class="dpad-btn right" data-dir="right" aria-label="Move Right">▶</button>
+          </div>
+          <button class="action-a-btn" id="touchInteractBtn">A / INSPECT</button>
+        </div>
+      </div>
+
+      <!-- Controls Footer -->
+      <footer class="controls-strip">
+        <span><strong>Move:</strong> WASD / Arrows / Click Map</span>
+        <span><strong>Interact:</strong> E / Space / Enter</span>
+        <span><strong>Shortcuts:</strong> M (Map) • I (Skills &amp; Quiz) • Q (Quests) • P (Projects) • T (Trophies) • C (Contact)</span>
+        <span class="backend-pill" id="backendStatus">Python + SQLite: Syncing...</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- RPG Modal Overlay -->
+  <div class="modal-backdrop hidden" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="rpg-modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">Modal</h2>
+        <button class="pixel-btn small danger" id="modalCloseBtn" aria-label="Close modal">✕ ESC</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="/static/js/audio.js"></script>
+  <script src="/static/js/sprites.js"></script>
+  <script src="/static/js/minigames.js"></script>
+  <script src="/static/js/game.js"></script>
+</body>
+</html>
